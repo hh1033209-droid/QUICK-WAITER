@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no, minimum-scale=1.0" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Quick Waiter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-top">
+        <h1>☕ Quick Waiter</h1>
+        <div class="user-info">
+          <span id="userStatus" class="status-dot online"></span>
+          <span id="userIdDisplay">Guest</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span>📋 Total Orders: <strong id="totalOrders">0</strong></span>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="orderSection" class="active">
+        <div class="order-type">
+          <button class="active" id="btnTea">🍵 Tea</button>
+          <button id="btnWater">💧 Water</button>
+        </div>
+
+        <form id="orderForm">
+          <div class="form-group">
+            <label>🏢 Office</label>
+            <select id="office">
+              <option value="Galaxy" selected>Galaxy</option>
+              <option value="Rainbow">Rainbow</option>
+              <option value="Hilton">Hilton</option>
+              <option value="Spectroom">Spectroom</option>
+              <option value="Martendow">Martendow</option>
+              <option value="Barret">Barret</option>
+              <option value="IT Admin">IT Admin</option>
+              <option value="Manager Office">Manager Office</option>
+              <option value="Manager Operations Office">Manager Operations Office</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>👤 Recipient</label>
+            <select id="recipient">
+              <option value="Self">Self</option>
+              <option value="Guest">Guest</option>
+              <option value="Colleague">Colleague</option>
+            </select>
+          </div>
+
+          <div id="teaOptions">
+            <div class="form-group">
+              <label>🍃 Patti Level</label>
+              <select id="patti">
+                <option value="Low">Low</option>
+                <option value="Mid" selected>Mid</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>🍬 Sugar Level</label>
+              <select id="sugar">
+                <option value="No">No</option>
+                <option value="Low">Low</option>
+                <option value="Mid" selected>Mid</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="waterOptions" style="display: none;">
+            <div class="form-group">
+              <label>💧 Water Type</label>
+              <select id="waterType">
+                <option value="glass">🥛 Glass</option>
+                <option value="bottle">🧴 Bottle</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label id="quantityLabel">☕ Cups (1-15)</label>
+            <input type="number" id="cups" value="1" min="1" max="15" required />
+          </div>
+
+          <div class="form-group checkbox">
+            <label>
+              <input type="checkbox" id="callMe" />
+              <h2>✅ Tick kare agar aap Servent ko bulana chahte hain</h2>
+            </label>
+          </div>
+
+          <button type="submit" id="submitOrder">📤 Place Order</button>
+        </form>
+      </section>
+
+      <section id="ordersSection">
+        <h2>📋 Order History</h2>
+        <div id="ordersList"></div>
+      </section>
+
+      <section id="profileSection">
+        <h2>👤 Profile</h2>
+        <div class="profile-card">
+          <div class="profile-field">
+            <span>Display Name</span>
+            <span>Guest</span>
+          </div>
+          <div class="profile-field">
+            <span>User ID</span>
+            <span id="profileUid">Loading...</span>
+          </div>
+          <div class="profile-field">
+            <span>Status</span>
+            <span><span class="status-dot online"></span> Online</span>
+          </div>
+          <div class="profile-field">
+            <span>Total Orders</span>
+            <span id="profileTotalOrders">0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="order">
+        <i class="fas fa-mug-hot"></i>
+        <span>Order</span>
+      </button>
+      <button class="nav-item" data-tab="orders">
+        <i class="fas fa-list"></i>
+        <span>Orders</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== TIME ERROR MODAL ===== -->
+  <div id="timeErrorModal" class="time-error-modal">
+    <div class="time-error-content">
+      <div class="time-error-icon">⏰</div>
+      <h2>❌ Tea Not Available Now!</h2>
+      <p id="timeErrorMessage">Tea is only available during:</p>
+      <div class="time-schedule">
+        <div class="schedule-item">🌅 Morning: <strong>10:20 AM – 12:40 PM</strong></div>
+        <div class="schedule-item">🌇 Evening: <strong>3:20 PM – 5:00 PM</strong></div>
+      </div>
+      <div class="call-waiter-option">
+        <p>💡 <strong>Need tea urgently?</strong></p>
+        <label class="call-waiter-label">
+          <input type="checkbox" id="callWaiterFromError" />
+          ✅ Tick this to call a waiter to your office
+        </label>
+        <p style="font-size:12px; color:#888; margin-top:6px;">Select your office from the dropdown below</p>
+        <select id="errorOfficeSelect" class="error-office-select">
+          <option value="Galaxy">Galaxy</option>
+          <option value="Rainbow">Rainbow</option>
+          <option value="Hilton">Hilton</option>
+          <option value="Spectroom">Spectroom</option>
+          <option value="Martendow">Martendow</option>
+          <option value="Barret">Barret</option>
+          <option value="IT Admin">IT Admin</option>
+          <option value="Manager Office">Manager Office</option>
+          <option value="Manager Operations Office">Manager Operations Office</option>
+        </select>
+      </div>
+      <button class="time-error-btn primary" id="timeErrorCloseBtn">📤 Send Waiter Request</button>
+      <button class="time-error-btn secondary" id="timeErrorDismissBtn">✖ Close</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
